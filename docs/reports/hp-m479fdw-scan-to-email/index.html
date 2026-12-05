@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What happened when the HP M479fdw stayed on Canceling after a feeder jam, and how to resume scanning.">
+  <title>HP M479fdw Scan to Email gets stuck after a feeder jam · Annoyed User</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <nav aria-label="Site"><a href="../../index.html">Annoyed User</a></nav>
+  </header>
+  <main class="wrap">
+    <article>
+      <header class="report-header">
+        <p class="product">HP Color LaserJet Pro MFP M479fdw</p>
+        <h1>Scan to Email gets stuck after a feeder jam</h1>
+        <p class="lede">The paper is out and the feeder is usable again, but the touchscreen is still canceling the old scan.</p>
+        <p class="metadata">Observed <time datetime="2026-12">December 2026</time> · Firmware <span class="version">002.2626A</span></p>
+      </header>
+
+      <div class="report-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">What happened</h2>
+          <p>
+            I started a scan using my Scan to Email shortcut on the printer’s touchscreen.
+            Paper jammed in the automatic document feeder.
+            I removed the sheet and closed the covers.
+            After I tapped the red X, the touchscreen stayed on <span lang="fi">“Peruutetaan…”</span> (“Canceling…”).
+            Home and Back did nothing.
+          </p>
+          <p>The event log recorded feeder error <code>31.13.01</code>.</p>
+        </section>
+
+        <section class="workaround" aria-labelledby="workaround">
+          <h2 id="workaround">How I get scanning back</h2>
+          <ol>
+            <li>Remove the original from the feeder and check the paper path for torn scraps.</li>
+            <li>Close the feeder cover and the main scanner lid.</li>
+            <li>If the screen stays on “Canceling…”, turn the printer off and back on with its power button.</li>
+            <li>Wait for the home screen, then run your Scan to Email shortcut again and check for the attachment.</li>
+          </ol>
+          <p>
+            The power-button restart restores scanning for me after clearing the paper.
+            For help finding hidden scraps, see <a href="https://support.hp.com/au-en/document/c06391003">HP’s illustrated feeder-clearing steps</a>.
+          </p>
+          <h3>Browser restart (documented by HP, untested)</h3>
+          <p>
+            Open the printer’s web page by entering its IP address in a browser on the same network.
+            Select <strong>Tools → Printer Restart → Power Cycle</strong>.
+            Sign in if the printer asks.
+            HP documents this as a full printer restart.
+          </p>
+          <p><a href="https://www.laserexpressinc.com/manuals/HP/hp-cij-pro-m454-m479-service-manual.pdf#page=111">HP M479 service manual, Printer Restart</a></p>
+        </section>
+
+        <section aria-labelledby="tests">
+          <h2 id="tests">What I tried without restarting</h2>
+          <ul>
+            <li>Opening and closing the feeder cover and scanner lid left the spinner on screen.</li>
+            <li>
+              The printer’s job list already showed the original scan as canceled.
+              Asking it to cancel again over the network left the spinner on screen.
+            </li>
+            <li>
+              A network scan pulled through a blank test sheet and returned an image.
+              The touchscreen stayed stuck.
+            </li>
+            <li>
+              Turning Scan to Email off for 30 seconds and back on preserved the saved shortcut.
+              The spinner stayed on screen.
+            </li>
+          </ul>
+          <p>
+            The feeder could scan again over the network.
+            I still haven’t found a way to restore the touchscreen shortcut without restarting.
+          </p>
+        </section>
+
+        <section aria-labelledby="reports">
+          <h2 id="reports">Other owners’ reports</h2>
+          <ul class="source-list">
+            <li>
+              An M479fdn owner reported that a feeder mispick blocked Scan to Network Folder for hours.
+              A restart usually helped.
+              <a href="https://www.reddit.com/r/Hewlett_Packard/comments/10aablv/">January 2023 owner report</a>
+            </li>
+            <li>
+              A 4301dw owner reported that Scan to Email from the feeder froze and canceling never finished.
+              Scanning from the glass worked.
+              <a href="https://h30434.www3.hp.com/t5/Scanning-Faxing-Copying/Scan-to-email-freezes-if-document-feeder-is-chosen/td-p/9216456">October 2024 HP Community thread</a>
+            </li>
+            <li>
+              A 3301fdw owner canceled a flatbed scan and recorded an idle scanner alongside a job stuck on “Canceling” for 17 hours.
+              <a href="https://h30434.www3.hp.com/t5/LaserJet-Printing/LaserJet-MFP-3301-cancelling-a-flatbed-scan-wedges-the/td-p/9732874">November 2026 owner trace</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
